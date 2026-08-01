@@ -1,0 +1,97 @@
+RUBI PROJECT REPORT
+
+Status update (2026-08-01)
+
+Project summary:
+- RUBI is a React Native + Expo frontend paired with a Node.js + Express backend.
+- The app includes auth, products, categories, and QR flows.
+- The frontend compiles successfully and the backend serves API routes over HTTP.
+- The backend is connected to MongoDB and responds to authentication, catalog, and product requests.
+
+Implementation completed:
+- Built the Expo Router app shell with shared providers for authentication, queries, and gesture handling.
+- Implemented authentication screens for login and registration with form validation and session persistence via AsyncStorage.
+- Implemented product browsing, category browsing, and product detail navigation.
+- Implemented QR scanning support and QR approval routing to the product detail screen.
+- Added a mobile-friendly API base URL configuration so the app can reach the backend from a phone on the same LAN.
+- Added backend routing for auth, products, categories, QR approval, and health checks.
+- Added database initialization and seed data support so the backend starts with usable sample catalog content.
+
+Current verified state:
+- Backend health check returns 200 at http://127.0.0.1:3000/health.
+- Backend registration, login, categories, and products endpoints all return successful responses.
+- The backend also responds successfully at the LAN address http://192.168.136.1:3000/health.
+- Frontend TypeScript validation passes with no errors.
+- The frontend uses a LAN-aware API base URL for mobile device access.
+- Auth persistence is handled through AsyncStorage.
+- The QR scanner and product detail flow use the same productId parameter.
+
+Current progress and status (2026-08-01):
+- Working now:
+  - Backend health and API routes are live.
+  - Auth requests successfully create and authenticate users in the database.
+  - Product and category endpoints return seeded catalog data.
+  - The Expo frontend builds and serves correctly.
+  - The registration screen now uses a touch-friendly Pressable button and loading state for better mobile usability.
+- Still pending:
+  - Final phone-side UX verification for registration and login.
+  - Confirming the app behavior end to end on the physical device after the latest UI updates.
+  - Any further polish or feature expansion beyond the current auth/catalog/QR flow.
+
+Important device-testing note:
+- The phone must be on the same Wi-Fi network as the development machine.
+- The Expo app should be opened from the Expo Go session running on the development machine.
+- The backend must be reachable from the phone at the configured LAN URL.
+
+Main folders:
+- backend/
+- frontend/
+
+Key files:
+- frontend/src/config/api.ts
+- frontend/src/features/auth/screens/LoginScreen.tsx
+- frontend/src/features/auth/screens/RegisterScreen.tsx
+- frontend/src/features/qr/screens/QrScannerScreen.tsx
+- frontend/src/app/products/details.tsx
+- backend/src/app.js
+- backend/src/server.js
+
+Current runtime guidance:
+- Start the backend from the backend folder:
+  npm run dev
+- Start Expo from the frontend folder:
+  npx expo start --clear --port 8086 --host lan
+- For phone testing, the backend should be reachable at:
+  http://192.168.136.1:3000/health
+  or http://10.0.2.2:3000/health on Android emulator
+
+Current project structure:
+- backend/
+  - .env.example
+  - package.json
+  - src/
+    - app.js
+    - server.js
+    - config/
+    - controllers/
+    - middleware/
+    - models/
+    - routes/
+    - services/
+    - tests/
+    - utils/
+    - validators/
+- frontend/
+  - app.json
+  - package.json
+  - tsconfig.json
+  - src/
+    - app/
+    - components/
+    - config/
+    - features/
+    - hooks/
+    - services/
+    - styles/
+    - types/
+    - utils/

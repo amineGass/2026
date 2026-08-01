@@ -1,0 +1,10 @@
+{
+  "name": "rubi-workspace",
+  "private": true,
+  "scripts": {
+    "start": "npm run start:expo",
+    "dev": "npm run start:expo",
+    "start:expo": "powershell -Command \"Set-Location 'frontend'; $env:CI='1'; npx expo start --clear --port 8083 --host lan\"",
+    "start:backend": "powershell -Command \"Set-Location 'backend'; node src/server.js\""
+  }
+}

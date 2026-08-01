@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "rubi-frontend",
+    "slug": "rubi-frontend",
+    "scheme": "rubi",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.rubi.frontend"
+    },
+    "plugins": ["expo-router"]
+  }
+}
